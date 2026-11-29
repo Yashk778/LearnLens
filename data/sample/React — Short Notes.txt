@@ -1,0 +1,404 @@
+React — Short Notes
+1. React & Vite
+React is a JavaScript library for building reusable user interfaces. It uses a Virtual DOM representation to efficiently update the UI when state or props change. React encourages component-based and reusable UI development. Vite is a modern development/build tool that can be used to create and run a React project.
+React → UI library
+Vite  → Development + build tool
+Create a React project:
+npm create vite@latest
+Choose:
+React
+JavaScript
+
+2. React Basics
+React applications are built using components.
+JavaScript → Logic
+JSX        → UI structure
+CSS        → Styling
+React      → Component-based UI + UI updates
+JSX
+JSX is a JavaScript syntax that allows HTML-like UI code.
+function App() {
+    const name = "Yash";
+
+    return <h1>Hello {name}</h1>;
+}
+Use {} in JSX to insert JavaScript expressions.
+
+3. Components
+A component is a reusable piece of UI, usually written as a function.
+function Button() {
+    return <button>Buy Now</button>;
+}
+Use it:
+<Button />
+Components should normally start with a capital letter.
+Example structure:
+App
+├── Navbar
+├── ProductCard
+├── SearchBar
+└── Footer
+Reusability
+Create once, reuse with different data.
+function Button({ text }) {
+    return <button>{text}</button>;
+}
+
+<Button text="Login" />
+<Button text="Register" />
+
+4. Props
+Props = data passed from parent component → child component.
+<ProductCard name="Laptop" price={50000} />
+Receive props:
+function ProductCard({ name, price }) {
+    return (
+        <div>
+            <h2>{name}</h2>
+            <p>₹{price}</p>
+        </div>
+    );
+}
+Props are mainly used to make components dynamic and reusable.
+
+5. JavaScript Essentials for React
+Variables
+const name = "Yash";
+let age = 21;
+const → cannot be reassigned
+let → can be reassigned
+Common data types
+"Yash"                         // String
+21                            // Number
+true                          // Boolean
+null                          // Null
+undefined                     // Undefined
+["Laptop", "Mouse"]           // Array
+{name: "Laptop", price: 500}  // Object
+Functions
+function add(a, b) {
+    return a + b;
+}
+Arrow function:
+const add = (a, b) => a + b;
+return sends a value back from a function.
+
+6. Arrays, Objects & map()
+Array
+const products = ["Laptop", "Mouse", "Keyboard"];
+Arrays use zero-based indexing:
+products[0]; // Laptop
+Object
+const product = {
+    name: "Laptop",
+    price: 50000
+};
+Access:
+product.name;
+product.price;
+Array of objects
+Very common with APIs:
+const products = [
+    { name: "Laptop", price: 50000 },
+    { name: "Mouse", price: 1000 }
+];
+map()
+map() applies a function to every array element and returns a new array.
+const numbers = [1, 2, 3];
+
+const doubled = numbers.map(x => x * 2);
+In React, map() is commonly used to generate repeated UI:
+{products.map(product => (
+    <ProductCard product={product} />
+))}
+
+7. Destructuring & Spread
+Destructuring
+Extract values from objects:
+const product = {
+    name: "Laptop",
+    price: 50000
+};
+
+const { name, price } = product;
+Array destructuring:
+const numbers = [10, 20];
+
+const [first, second] = numbers;
+Very common with React props:
+function ProductCard({ name, price }) {
+    ...
+}
+Spread operator
+Copies/spreads array or object contents.
+const newFruits = [...fruits, "Mango"];
+const updatedUser = {
+    ...user,
+    age: 22
+};
+Important when creating updated state without directly modifying the original data.
+
+8. Conditions & Events
+Conditional logic
+if (age >= 18) {
+    console.log("Adult");
+}
+Ternary
+{isLoggedIn ? <h1>Welcome</h1> : <h1>Login</h1>}
+&&
+{loading && <p>Loading...</p>}
+Shows the element only when loading is truthy.
+
+Event Handling
+React handles user actions using events.
+function handleClick() {
+    console.log("Clicked");
+}
+
+<button onClick={handleClick}>
+    Click
+</button>
+Important:
+onClick={handleClick}    // ✅
+onClick={handleClick()}  // ❌ normally calls immediately
+For arguments:
+<button onClick={() => handleClick("Laptop")}>
+    Buy
+</button>
+
+9. useState
+useState stores changing data inside a component.
+import { useState } from "react";
+
+const [count, setCount] = useState(0);
+Meaning:
+count     → current state
+setCount  → function to update state
+0         → initial value
+Update:
+setCount(count + 1);
+When state changes:
+State changes
+     ↓
+React re-renders component
+     ↓
+UI reflects new state
+Example:
+function Counter() {
+    const [count, setCount] = useState(0);
+
+    return (
+        <button onClick={() => setCount(count + 1)}>
+            {count}
+        </button>
+    );
+}
+Key idea
+Props → data received by component
+State → data managed by component
+
+10. useEffect
+useEffect is used for side effects, such as:
+API calls
+fetching data
+subscriptions
+interacting with external systems
+Example:
+useEffect(() => {
+    fetchProducts();
+}, []);
+Dependency array
+Run after initial mount:
+useEffect(() => {
+    ...
+}, []);
+Run when count changes:
+useEffect(() => {
+    ...
+}, [count]);
+Basic idea:
+Component renders
+       ↓
+useEffect runs when dependencies require it
+       ↓
+Side effect happens
+
+11. API Calls — fetch, async/await
+React commonly communicates with a backend using fetch().
+async function getProducts() {
+    const response = await fetch(
+        "http://localhost:8000/api/products"
+    );
+
+    const data = await response.json();
+
+    console.log(data);
+}
+fetch()
+Sends an HTTP request.
+await
+Waits for the asynchronous operation inside the async function.
+response.json()
+Converts the JSON response body into JavaScript data.
+Typical flow:
+React
+ ↓
+fetch()
+ ↓
+FastAPI
+ ↓
+JSON response
+ ↓
+response.json()
+ ↓
+JavaScript data
+ ↓
+setState()
+ ↓
+UI updates
+
+12. Error Handling
+Use try...catch for errors.
+async function getProducts() {
+    try {
+        const response = await fetch(
+            "http://localhost:8000/api/products"
+        );
+
+        const data = await response.json();
+        setProducts(data);
+
+    } catch (error) {
+        console.log(error);
+    }
+}
+For production-style API handling, also check:
+if (!response.ok) {
+    throw new Error("Request failed");
+}
+Because fetch() does not automatically throw for HTTP errors such as 404 or 500.
+
+13. import / export
+Used to share code between project files.
+Button.jsx
+function Button() {
+    return <button>Click</button>;
+}
+
+export default Button;
+App.jsx
+import Button from "./Button";
+Then:
+<Button />
+This allows React applications to split code into reusable files.
+Example:
+src/
+├── App.jsx
+├── Navbar.jsx
+├── Button.jsx
+├── ProductCard.jsx
+└── api.js
+
+14. React + FastAPI
+This is the main architecture we will use for AI applications.
+       React Frontend
+              ↓
+          fetch()
+              ↓
+        FastAPI Backend
+              ↓
+      LangGraph / AI / Tools
+              ↓
+        FastAPI Response
+              ↓
+        React receives data
+              ↓
+          setState()
+              ↓
+          UI updates
+Example:
+const [products, setProducts] = useState([]);
+
+useEffect(() => {
+    async function fetchProducts() {
+        const response = await fetch(
+            "http://localhost:8000/api/products"
+        );
+
+        const data = await response.json();
+
+        setProducts(data);
+    }
+
+    fetchProducts();
+}, []);
+Then display:
+{products.map(product => (
+    <ProductCard product={product} />
+))}
+This combines the main concepts:
+useEffect
+   ↓
+fetch()
+   ↓
+async/await
+   ↓
+FastAPI
+   ↓
+JSON
+   ↓
+setState()
+   ↓
+map()
+   ↓
+UI
+
+15. Core React Cheat Sheet
+Concept
+Purpose
+JSX
+Describe UI using JavaScript + HTML-like syntax
+Component
+Reusable UI piece
+Props
+Pass data parent → child
+State
+Store changing component data
+useState
+Create/manage state
+useEffect
+Handle side effects
+map()
+Render lists
+onClick
+Handle clicks
+fetch()
+Call APIs
+async/await
+Handle asynchronous operations
+try/catch
+Handle errors
+import/export
+Share code between files
+Vite
+Development/build tool
+
+Final Mental Model
+React
+ │
+ ├── Components → reusable UI
+ │
+ ├── Props → data coming in
+ │
+ ├── State → changing UI data
+ │
+ ├── Events → user interaction
+ │
+ ├── useEffect → side effects / API calls
+ │
+ ├── map() → render lists
+ │
+ └── fetch() → communicate with backend
+                     ↓
+                   FastAPI
+

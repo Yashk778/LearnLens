@@ -24,6 +24,7 @@ openai
 
 # Database
 sqlalchemy
+langgraph-checkpoint-sqlite
 
 # HTTP / web fetching
 httpx

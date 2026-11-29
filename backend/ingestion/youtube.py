@@ -6,7 +6,7 @@ from youtube_transcript_api import (
     TranscriptsDisabled,
 )
 
-from .base import Document
+from backend.ingestion.base import Document
 
 
 def extract_video_id(url: str) -> str:

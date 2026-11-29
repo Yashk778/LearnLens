@@ -2,7 +2,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-from .base import Document
+from backend.ingestion.base import Document
 
 
 def extract_pdf(file_path: str) -> Document:

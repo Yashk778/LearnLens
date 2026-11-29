@@ -1,5 +1,5 @@
 from pathlib import Path
-from .base import Document
+from backend.ingestion.base import Document
 
 
 def extract_text(file_path :str) -> Document:

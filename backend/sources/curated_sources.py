@@ -123,5 +123,19 @@ CURATED_SOURCES = {
             "type": "wikipedia",
         },
     ],
+
+    "rag": [
+        {
+            "title": "Introduction to Retrieval Augmented Generation",
+            "url": "https://docs.langchain.com/oss/python/langchain/rag",
+            "source": "langchain",
+            "type": "official_docs",
+        },
+        {
+            "title": "Retrieval-Augmented Generation (RAG)",
+            "url": "https://huggingface.co/learn/cookbook/en/rag_zephyr_langchain",
+            "source": "huggingface",
+            "type": "official_docs",
+        },
+    ],
 }
-  

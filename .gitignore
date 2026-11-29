@@ -1,28 +1,47 @@
-# Python
-.venv/
-__pycache__/
-*.py[cod]
-*.pyo
 
 # Environment
 .env
+.env.*
+!.env.example
 
-# ChromaDB / local data
+# Local databases and workflow checkpoints
+*.sqlite
+*.sqlite3
+*.db
+*-shm
+*-wal
+
+# ChromaDB
 chroma_db/
 .chroma/
-*.db
+vector_db/
 
 # Frontend
 node_modules/
 dist/
+frontend/dist/
 
-# IDE
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# IDE and OS
 .vscode/
-
-# OS
+.idea/
 .DS_Store
 Thumbs.db
 
-# Python tooling
-.pytest_cache/
-.mypy_cache/
+# Temporary debugging scripts
+backend/check_*.py
+backend/debug_*.py
+backend/reset_student_test.py
+backend/test.py
+
+# Local development test scripts
+backend/test_*.py
+backend/tests/
